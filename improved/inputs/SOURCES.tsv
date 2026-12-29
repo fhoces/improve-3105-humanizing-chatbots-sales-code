@@ -1,0 +1,4 @@
+file	public address	date	sha256	note
+working paper PDF (read, not used as input)	https://msi.org/working-papers/estimating-the-impact-of-humanizing-customer-service-chatbots (Marketing Science Institute working paper 20-134)	2026-12-08 (saved by the census project)	e2065b2ebc4a489931695471eab924205ba4b3469becf5380a78a54af24c6cd3	source of every rule in code/settings.json; not in this folder
+conversations.csv	none: the authors' private chatbot records	-	-	not available; made-up stand-in from test/make_fake.py
+labels.csv	none: the authors' private shipping-label records	-	-	not available; made-up stand-in from test/make_fake.py

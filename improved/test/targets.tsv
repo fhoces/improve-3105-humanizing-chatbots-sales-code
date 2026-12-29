@@ -1,0 +1,33 @@
+name	value	place
+3T_col1	0.108	Table 4 column 1, page 20 (main number)
+3T_col1_se	0.055	Table 4 column 1, page 20
+1T_col1	0.067	Table 4 column 1
+1T_col1_se	0.036	Table 4 column 1
+2T_col1	0.050	Table 4 column 1
+2T_col1_se	0.034	Table 4 column 1
+offer_col1	0.027	Table 4 column 1
+offer_col1_se	0.022	Table 4 column 1
+intercept_col1	0.026	Table 4 column 1
+intercept_col1_se	0.023	Table 4 column 1
+R2_col1	0.016	Table 4 column 1
+F_col1	1.60	Table 4 column 1
+F_df2_col1	319	Table 4 column 1
+1T_col2	0.076	Table 4 column 2
+2T_col2	0.060	Table 4 column 2
+3T_col2	0.109	Table 4 column 2
+1Tx_col2	0.052	Table 4 column 2
+2Tx_col2	0.086	Table 4 column 2
+3Tx_col2	0.211	Table 4 column 2
+3Tx_col2_se	0.087	Table 4 column 2
+offer_col2	-0.058	Table 4 column 2
+intercept_col2	0.017	Table 4 column 2
+R2_col2	0.037	Table 4 column 2
+F_col2	3.85	Table 4 column 2
+F_df2_col2	316	Table 4 column 2
+N_table4	323	Table 4, page 20; text page 18
+N_table6	324	Table 6, page 24
+mean_social_presence	0.56	Table 3, page 19
+mean_delay	0.48	Table 3
+mean_humor	0.46	Table 3
+mean_treatment_count	1.50	Table 3
+mean_conversion	0.0836	Table 3

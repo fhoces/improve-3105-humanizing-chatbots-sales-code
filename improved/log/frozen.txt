@@ -1,0 +1,87 @@
+FROZEN NOTE, study 3105 (Schanke, Burtch and Ray, "Estimating the Impact of 'Humanizing' Customer Service Chatbots",
+Marketing Science Institute working paper 20-134, dated 9/9/2020; journal version Information Systems Research 32(3), 2021,
+not read). Written before any code was run.
+Clock (pasted from `date`): Tue Dec 29 10:27:20 PST 2026
+
+WHAT THIS BUILD IS
+Approach: code of ours, written from the paper, from the conversation records the authors describe to the
+main number, tested only on made-up files. The authors published no code and no data (search of 29 December 2026, 9 requests,
+in search/SEARCH.tsv). The data are the conversations of a retailer's Facebook chatbot, private. Made-up data never give a
+number of the study; no number of ours is a result. Target level: 4, mark "our code, never run on the authors' data".
+What I had seen before writing this: the printed Table 3, Table 4, Table 6, Appendix A, B, D text of the working paper. No
+output of ours exists (and none on real data ever will in this build).
+
+MAIN NUMBER (target, for whoever has the data)
+Coefficient on "3 Treatments" in the linear probability model of conversion, Table 4, column 1 (working paper page 20):
+0.108, robust SE 0.055, N = 323. Text page 19 to 20: +10.8 points, p < 0.05, baseline 2.6 percent.
+Other printed targets, same table: column 1: 1 Treatment 0.067 (0.036); 2 Treatments 0.050 (0.034); Cash Offer 0.027 (0.022);
+Intercept 0.026 (0.023); R2 0.016; F 1.60 (4, 319). Column 2: 1 Treatment 0.076 (0.032); 2 Treatments 0.060 (0.030);
+3 Treatments 0.109 (0.049); 1 Treatment x Cash Offer 0.052 (0.064); 2 x Offer 0.086 (0.069); 3 x Offer 0.211 (0.087);
+Cash Offer -0.058 (0.057); Intercept 0.017 (0.017); R2 0.037; F 3.85 (7, 316). Table 3 (page 19): means of Social Presence 0.56,
+Delay 0.48, Humor 0.46, Treatment Count 1.50 (sd 0.89), Cash Offer -0.02 (sd 0.68, min -1.82, max 1.43), Conversion .0836.
+Table 6 (page 24): N = 324 (multinomial logit of treatment count on day of week).
+These targets live in test/targets.tsv only. code/ never reads them.
+
+MATCH RULE (for real data), in full: within 4 percent in levels and the same direction; AND, when the number has one or two
+digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold
+together. For 0.108 the 4 percent band (0.1037 to 0.1123) would pass 0.104 to 0.112, which the printed digits rule out, so it
+must also round to 0.108. Its robust SE is reported beside it. N = 323 is the first gate.
+Agreement between two computations of ours on made-up files: less than 0.000005 apart.
+
+INPUTS EXPECTED (not available; names and layout unknown)
+(a) conversation log of the chatbot, one row per conversation: user id (Facebook page-scoped id), conversation id, start time,
+the three feature flags (social presence, delay, humor; 0/1), the per-item cash offer shown (dollars), number of items (blank
+when the customer left before that step). (b) shipping labels issued: conversation id, user id, time of issue (a customer may
+reprint a label, so a conversation can have more than one row). The column names go in code/settings.json (column map), so
+the code can be pointed at the authors' names without editing code.
+
+CHOICES THE PAPER LEAVES OPEN (switch name = default; place in the paper; alternative)
+1. first_conversation_only = yes. Page 14: a customer who comes back and starts more conversations is kept only with the first.
+   "First" = earliest start time among the user's conversations in the window. Alternative: keep all (diagnostic only).
+2. window = 2018-11-16 00:00 to 2018-12-31 23:59:59, inclusive, page 18 ("November 16th and December 31st of 2018", the text
+   copy reads "3pt"). time_zone = America/Chicago (the retailer's stores are in Iowa and Minnesota, page 13). Alternative: UTC.
+   The window is applied before choosing the first conversation.
+3. conversion_scope = kept_conversation: conversion = 1 when a shipping label was issued in the kept (first) conversation
+   (page 18: "completed the buy-back procedure and obtained a shipping label"). Labels are joined on conversation id and
+   collapsed to one flag per conversation (reprints count once). Alternative: any_conversation_of_user (join on user id).
+4. cash_offer = per-item offer shown minus the retailer's $3.50 baseline (page 14), then mean-centred (page 18). centre_on =
+   regression_sample (mean over the rows that enter the regression). Alternatives: no centring (Table 3 prints a mean of -0.02,
+   which suggests Table 3 shows the uncentred deviation); centring over all conversations in the log. Centring changes only the
+   intercept in column 1, and the intercept and main effects in column 2.
+5. missing_offer = drop (listwise deletion, as a regression command does). One reading of 324 in Table 6 against 323 in
+   Table 4: Table 6 does not use the offer, so one subject with no recorded offer would enter Table 6 only. This is a reading,
+   not a fact. The run reports how many rows it dropped for this. Alternative: stop.
+6. blank_flag = stop: a kept conversation with a blank feature flag stops the run with a message (no silent drop).
+7. treatment count = social presence + delay + humor (page 15, page 18); dummies for 1, 2 and 3, base 0.
+8. se_type = HC1 (Stata's "robust", n/(n-k) times HC0). The paper writes "Robust SEs" and names no software; Table 6's title
+   "MLOGIT" and its "Wald Chi2" are Stata's words, hence HC1. Alternatives: HC0, HC3.
+9. F statistic = Wald test that all slopes are zero with the robust covariance, divided by the number of slopes, df (k, N-k-1),
+   as Stata prints after regress with robust (Table 4 prints F (4,319) and (7,316), which fit N = 323).
+10. precision = double throughout. Stata stores generated variables as float by default; that could move the fifth decimal.
+11. baseline_offer = 3.50 dollars (page 14), a design value in the settings file with its page.
+
+TESTS THAT MUST FAIL (planted errors, each run on the made-up files before the build is called done)
+P1 wrong filter: keep each user's last conversation instead of the first.
+P2 repeated conversations kept (no first-conversation filter).
+P3 window in UTC instead of Central time (made-up file has conversations near both ends of the window).
+P4 wrong merge key: labels joined on user id (a label from a later conversation turns the first into a conversion).
+P5 wrong aggregation: label reprints not collapsed (one conversation becomes two rows).
+P6 blank offer filled with 0 (the 323 versus 324 problem: N goes up by one).
+P7 wrong count coding: "3 Treatments" coded as count >= 2.
+P8 wrong centring: mean over all conversations in the log.
+P9 wrong SE: HC0 in place of HC1.
+The tests: N and the set of kept conversation ids equal the generator's own key; conversion flags equal the key; coefficients,
+SEs, R2 and F equal an independent computation (statsmodels OLS with cov_type HC1, written in test/, run on the generator's
+key table) to less than 0.000005.
+The made-up generator uses its own arbitrary parameters (feature draw probability one half, a conversion rule of its own),
+never a printed share, count or coefficient of the paper. The offer perturbation uses the design stated on page 14 (normal,
+mean 0, variance 0.5), which is a design value, not a result.
+
+ADDENDUM (clock pasted from date: Tue Dec 29 10:28:58 PST 2026), written before any code was run, correcting item 9 above.
+Item 9 says the printed F df (4, 319) and (7, 316) fit N = 323. That was wrong. Stata's regress with robust prints
+F(k-1, N-k): with N = 323 that is (4, 318) and (7, 315); the printed (4, 319) and (7, 316) fit N = 324 under that rule.
+Table 3's conversion mean .0836 fits 27 of 323 (0.0836) and not 27 of 324 (0.0833). So the printed numbers do not settle
+323 against 324. The gate stays N = 323 (Table 4 prints it); the F df are reported as a side point only. Our code prints
+df (k-1, N-k), Stata's rule. Nothing else in the note changes.
+
+[Public copy, 29 December 2026: "Route 3 of the round note" in line 7 was replaced by "Approach" (an internal name). Nothing else changed.]

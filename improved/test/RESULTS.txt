@@ -1,0 +1,12 @@
+Planted errors: each is applied to a copy of code/ and must fail at least one check.
+P1 keep last conversation	caught	132 checks failed; first: seed 11 kept conversation ids
+P2 repeated conversations kept	caught	144 checks failed; first: seed 11 N
+P3 window in UTC	caught	132 checks failed; first: seed 11 kept conversation ids
+P4 labels joined on user id	caught	124 checks failed; first: seed 11 conversions
+P5 label reprints not collapsed	caught	146 checks failed; first: seed 11 N
+P6 blank offer filled with 0	caught	65 checks failed; first: seed 11 N
+P7 3 Treatments coded as count >= 2	caught	24 checks failed; first: seed 11 col 1 2 Treatments
+P8 offer centred over all conversations	caught	39 checks failed; first: seed 11 col 1 Intercept
+P9 HC0 in place of HC1	caught	60 checks failed; first: seed 11 col 1 Intercept SE
+C1 time zone Eastern in place of Central	caught	23 checks failed; first: edge rows, seed 11 kept conversation ids
+C2 labels kept only if issued inside the window	caught	15 checks failed; first: edge rows, seed 11 conversions

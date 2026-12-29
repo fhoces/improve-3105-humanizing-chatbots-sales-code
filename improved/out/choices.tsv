@@ -1,0 +1,12 @@
+switch	value used	place in the paper
+first_conversation_only	true	page 14: later conversations of a returning customer are excluded
+window_before_first	true	page 14: later conversations are excluded; the paper does not say whether a conversation before November 16 counts as a user's first (false = first conversation ever, then the window)
+window_start	"2018-11-16 00:00:00"	page 18: experiment from November 16
+window_end	"2018-12-31 23:59:59"	page 18: to December 31, 2018
+time_zone	"America/Chicago"	page 13: stores in Iowa and Minnesota; the paper names no time zone
+conversion_scope	"kept_conversation"	page 18: conversion = obtained a shipping label
+baseline_offer	3.5	page 14: fixed $3.50 per item
+centre_on	"regression_sample"	page 18: cash offer mean-centred; Table 3 mean -0.02 suggests Table 3 is uncentred
+missing_offer	"drop"	Table 4 N 323 against Table 6 N 324 (page 20, page 24); a reading, not stated
+blank_flag	"stop"	not stated; no silent drop
+se_type	"HC1"	Table 4 note: Robust SEs; Stata words in Table 6 (MLOGIT, Wald Chi2)
