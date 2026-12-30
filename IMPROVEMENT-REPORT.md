@@ -5,8 +5,8 @@
 | Study | Estimating the Impact of "Humanizing" Customer Service Chatbots |
 | Authors | Scott Schanke, Gordon Burtch and Gautam Ray, 2020 (journal version: Information Systems Research 32(3), 2021) |
 | Version used | Marketing Science Institute working paper 20-134, dated 9/9/2020, with Appendices A to D (https://msi.org/working-papers/estimating-the-impact-of-humanizing-customer-service-chatbots) |
-| Census score before | 3 of 7: method described in detail (a field experiment with 323 customers of a clothing retailer, with the treatments, the outcome and the regression stated); no code or data published |
-| Census score after | 4 of 7: code of the census project written from the paper, from the chatbot's conversation records to Table 4, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (a field experiment with 323 customers of a clothing retailer, with the treatments, the outcome and the regression stated); no code or data published |
+| Census score after | 3 of 6: code of the census project written from the paper, from the chatbot's conversation records to Table 4, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.47 dollars at API list prices: 2.17 for the searches, the code and its checks and 2.30 for the second check and this repository |
